@@ -9,8 +9,8 @@
     <a href="https://github.com/FuelLabs/sway-libs/actions/workflows/ci.yml" alt="CI">
         <img src="https://github.com/FuelLabs/sway-libs/actions/workflows/ci.yml/badge.svg" />
     </a>
-    <a href="https://crates.io/crates/forc/0.72.0" alt="forc">
-        <img src="https://img.shields.io/badge/forc-v0.72.0-orange" />
+    <a href="https://crates.io/crates/forc/0.73.1" alt="forc">
+        <img src="https://img.shields.io/badge/forc-v0.73.1-orange" />
     </a>
     <a href="./LICENSE" alt="forc">
         <img src="https://img.shields.io/github/license/FuelLabs/sway-libs" />
@@ -77,18 +77,14 @@ For implementation details on the libraries please see the [Sway Libs Docs]().
 
 To import any library, a dependency should be added to the project's `Forc.toml` file under `[dependencies]`.
 
-```sway
+The library you wish to use is added as a Git dependency, with the tag of a release of this repository. For example, to import the Ownership Library:
+
+```toml
 [dependencies]
-example = "0.0.0"
+ownership = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
 ```
 
-The library you wish to use may be added as a dependency with the `forc add` command. For example, to import the Ownership Library, use the following `forc` command:
-
-```bash
-forc add ownership@0.26.0
-```
-
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 You may then import your desired library in your Sway Smart Contract as so:
 
@@ -106,7 +102,7 @@ For more information about implementation please refer to the [Sway Libs Docs Hu
 
 ## Running Tests
 
-There are two sets of tests that should be run: inline tests and sdk-harness tests. Please make sure you are using `forc v0.72.0` and `fuel-core v0.48.2`. You can check what version you are using by running the `fuelup show` command.
+There are two sets of tests that should be run: inline tests and sdk-harness tests. Please make sure you are using `forc v0.73.1` and `fuel-core v0.48.2`. You can check what version you are using by running the `fuelup show` command.
 
 Make sure you are in the source directory of this repository `sway-libs/<you are here>`.
 
@@ -128,7 +124,7 @@ forc test --path tests --release --locked && cargo test --manifest-path tests/Ca
 Any instructions related to using a specific library should be found within the README.md of that library.
 
 > **NOTE:**
-> All projects currently use `forc v0.72.0`, `fuels-rs v0.77.0` and `fuel-core v0.48.2`.
+> All projects currently use `forc v0.73.1`, `fuels-rs v0.77.0` and `fuel-core v0.48.2`.
 
 ## Contributing
 

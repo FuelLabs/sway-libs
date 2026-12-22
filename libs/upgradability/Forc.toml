@@ -4,6 +4,7 @@ entry = "upgradability.sw"
 license = "Apache-2.0"
 name = "upgradability"
 version = "0.26.3"
+forc-version = "0.73.1"
 description = "The Upgradability Library provides functions that can be used to implement contract upgrades via simple upgradable proxies. The Upgradability Library implements the required and optional functionality from SRC-14 as well as additional functionality for ownership of the proxy contract."
 homepage = "https://docs.fuel.network/docs/sway-libs/upgradability/"
 repository = "https://github.com/FuelLabs/sway-libs"
@@ -13,5 +14,5 @@ categories = ["Standards", "Security", "Authentication"]
 keywords = ["library"]
 
 [dependencies]
-src14 = "0.8.2"
-src5 = "0.8.2"
+src14 = { git = "https://github.com/FuelLabs/sway-standards", tag = "v0.11.0" }
+src5 = { git = "https://github.com/FuelLabs/sway-standards", tag = "v0.11.0" }

@@ -6,14 +6,15 @@ For implementation details on the Asset Library metadata functionality please se
 
 In order to use metadata functionality the Asset Library, the Asset Library and the [SRC-7](https://docs.fuel.network/docs/sway-standards/src-7-asset-metadata/) Standard must be added to your `Forc.toml` file and then imported into your Sway project.
 
-To add the Asset Library and the [SRC-7](https://docs.fuel.network/docs/sway-standards/src-7-asset-metadata/) Standard as a dependency to your `Forc.toml` file in your project, use the `forc add` command.
+To add the Asset Library and the [SRC-7](https://docs.fuel.network/docs/sway-standards/src-7-asset-metadata/) Standard as a dependency to your `Forc.toml` file in your project, add the following lines to its `[dependencies]` section.
 
-```bash
-forc add asset@0.26.0
-forc add src7@0.8.0
+```toml
+[dependencies]
+asset = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
+src7 = { git = "https://github.com/FuelLabs/sway-standards", tag = "v0.11.0" }
 ```
 
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 To import the Asset Library Base Functionality and [SRC-7](https://docs.fuel.network/docs/sway-standards/src-7-asset-metadata/) Standard to your Sway Smart Contract, add the following to your Sway file:
 

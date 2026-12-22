@@ -1,0 +1,30 @@
+name: Install fuel-core
+description: >
+  Installs the `fuel-core` binary that `fuel-toolchain.toml` names and adds it
+  to the PATH. The Rust SDK tests start it as their local node.
+
+runs:
+  using: composite
+  steps:
+    - name: Download fuel-core
+      shell: bash
+      run: |
+        version="$(sed -n 's/^fuel-core *= *"\(.*\)".*/\1/p' fuel-toolchain.toml)"
+        if [[ -z "$version" ]]; then
+          echo "error: fuel-toolchain.toml does not name a fuel-core version" >&2
+          exit 1
+        fi
+        case "$RUNNER_OS-$RUNNER_ARCH" in
+          Linux-X64) target=x86_64-unknown-linux-gnu ;;
+          Linux-ARM64) target=aarch64-unknown-linux-gnu ;;
+          macOS-X64) target=x86_64-apple-darwin ;;
+          macOS-ARM64) target=aarch64-apple-darwin ;;
+          *) echo "error: unsupported runner: $RUNNER_OS-$RUNNER_ARCH" >&2; exit 1 ;;
+        esac
+        dir="$RUNNER_TEMP/fuel-core-$version"
+        mkdir -p "$dir"
+        curl -fsSL --retry 3 \
+          "https://github.com/FuelLabs/fuel-core/releases/download/v$version/fuel-core-$version-$target.tar.gz" |
+          tar -xz -C "$dir" --strip-components=1
+        echo "$dir" >> "$GITHUB_PATH"
+        "$dir/fuel-core" --version

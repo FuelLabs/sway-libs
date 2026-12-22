@@ -5,24 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## [Unreleased]
+## [Version 0.28.0]
 
-### Added
+### Added v0.28.0
 
 - [#347](https://github.com/FuelLabs/sway-libs/pull/347) Adds examples on how to prevent ownership front-running.
 - [#351](https://github.com/FuelLabs/sway-libs/pull/351) Adds CI job to run `forc publish` on version changes in the release branch.
+- [#357](https://github.com/FuelLabs/sway-libs/pull/357) Adds a README to each library.
+- [#362](https://github.com/FuelLabs/sway-libs/pull/362) Adds the `PauseEvent` and the `UnpauseEvent` to the Pausable Library.
+- [#367](https://github.com/FuelLabs/sway-libs/pull/367) Adds a `justfile` and build scripts for building the libraries, the examples and the tests locally.
+- [#376](https://github.com/FuelLabs/sway-libs/pull/376) Adds `fuel-toolchain.toml`, which names the forc and the fuel-core that the repository is built and tested with. CI installs those versions, and also builds and tests each library with the forc of its `forc-version`.
 
-### Changed
+### Changed v0.28.0
 
 - [#348](https://github.com/FuelLabs/sway-libs/pull/348) Updates to forc `v0.68.5` and fuel-core `v0.43.2`.
 - [#350](https://github.com/FuelLabs/sway-libs/pull/350) Updates documentation on adding libraries via `forc add`.
 - [#352](https://github.com/FuelLabs/sway-libs/pull/352) Updates to forc `v0.69.0` and fuel-core `v0.44.0`.
+- [#355](https://github.com/FuelLabs/sway-libs/pull/355) Gives the docs of each library their own folder in the deployed `forc doc`.
+- [#356](https://github.com/FuelLabs/sway-libs/pull/356) Updates the links to the docs of the libraries.
+- [#365](https://github.com/FuelLabs/sway-libs/pull/365) Updates to forc `v0.70.2` and fuel-core `v0.47.1`.
+- [#367](https://github.com/FuelLabs/sway-libs/pull/367) Updates to forc `v0.72.0`, fuel-core `v0.48.2` and fuels `v0.77.0`.
+- [#369](https://github.com/FuelLabs/sway-libs/pull/369) Clarifies in the docs the scope of the reentrancy guard and the stale state after external calls.
+- [#375](https://github.com/FuelLabs/sway-libs/pull/375) Removes the workflow that published the libraries to the forc.pub registry.
+- [#376](https://github.com/FuelLabs/sway-libs/pull/376) Updates the repository to forc `v0.73.1`.
+- [#376](https://github.com/FuelLabs/sway-libs/pull/376) The libraries are imported as Git dependencies, with the tag of a release of this repository, and they take the standards from the `v0.11.0` release of [sway-standards](https://github.com/FuelLabs/sway-standards). They are no longer published to the forc.pub registry.
 
-### Fixed
+### Fixed v0.28.0
 
 - [#350](https://github.com/FuelLabs/sway-libs/pull/350) Fixes typos in inline documentation in the Asset Library.
 
-### Breaking
+### Breaking v0.28.0
 
 - [#350](https://github.com/FuelLabs/sway-libs/pull/350) Refactors the repository such that each library is a separate project to be imported with `forc add`.
 
@@ -195,6 +207,30 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
     ```sway
     use upgradeability::*;
+    ```
+
+- [#367](https://github.com/FuelLabs/sway-libs/pull/367) The Asset Library no longer has the `as_<type>` and `is_<type>` methods of `Metadata`. They are in the SRC-7 standard, where `Metadata` is defined.
+- [#376](https://github.com/FuelLabs/sway-libs/pull/376) `admin` depends on `ownership` by path, and so on the current Ownership Library and SRC-5 standard. It was on `ownership` `0.26.0` and `src5` `0.8.0`.
+- [#376](https://github.com/FuelLabs/sway-libs/pull/376) All libraries require forc `v0.73.1` or newer, and say so in their `forc-version`. An older forc fails with a clear error.
+
+1. The dependencies in your `Forc.toml` file must be updated from the registry versions to the tags. Take every library from the same tag, and the standards from the `v0.11.0` release of sway-standards. That release and this one name each other, so a project gets one copy of each library and of each standard.
+
+    Before:
+
+    ```toml
+    [dependencies]
+    admin = "0.26.1"
+    ownership = "0.26.2"
+    src5 = "0.8.2"
+    ```
+
+    After:
+
+    ```toml
+    [dependencies]
+    admin = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
+    ownership = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
+    src5 = { git = "https://github.com/FuelLabs/sway-standards", tag = "v0.11.0" }
     ```
 
 ## [Version 0.25.2]

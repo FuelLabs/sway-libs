@@ -10,13 +10,14 @@ For implementation details on the Merkle Library please see the [Sway Libs Docs]
 
 In order to use the Merkle Library, the Merkle Library must be added to your `Forc.toml` file and then imported into your Sway project.
 
-To add the Merkle Library as a dependency to your `Forc.toml` file in your project, use the `forc add` command.
+To add the Merkle Library as a dependency to your `Forc.toml` file in your project, add the following lines to its `[dependencies]` section.
 
-```bash
-forc add merkle@0.26.0
+```toml
+[dependencies]
+merkle = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
 ```
 
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 To import the Binary Merkle Library to your Sway Smart Contract, add the following to your Sway file:
 

@@ -8,14 +8,15 @@ For implementation details on the Upgradability Library please see the [Sway Lib
 
 In order to use the Upgradability Library, the Upgradability Library and the [SRC-14](https://docs.fuel.network/docs/sway-standards/src-14-simple-upgradeable-proxies/) Standard must be added to your `Forc.toml` file and then imported into your Sway project.
 
-To add the Upgradability Library and the [SRC-14](https://docs.fuel.network/docs/sway-standards/src-14-simple-upgradeable-proxies/) Standard as a dependency to your `Forc.toml` file in your project, use the `forc add` command.
+To add the Upgradability Library and the [SRC-14](https://docs.fuel.network/docs/sway-standards/src-14-simple-upgradeable-proxies/) Standard as a dependency to your `Forc.toml` file in your project, add the following lines to its `[dependencies]` section.
 
-```bash
-forc add upgradability@0.26.0
-forc add src14@0.8.0
+```toml
+[dependencies]
+upgradability = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
+src14 = { git = "https://github.com/FuelLabs/sway-standards", tag = "v0.11.0" }
 ```
 
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 To import the Upgradability Library and  Standard to your Sway Smart Contract, add the following to your Sway file:
 

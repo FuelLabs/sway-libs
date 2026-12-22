@@ -4,18 +4,14 @@
 
 To import any library, a dependency should be added to the project's `Forc.toml` file under `[dependencies]`.
 
-```sway
+The library you wish to use is added as a Git dependency, with the tag of a release of this repository. For example, to import the Ownership Library:
+
+```toml
 [dependencies]
-example = "0.0.0"
+ownership = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
 ```
 
-The library you wish to use may be added as a dependency with the `forc add` command. For example, to import the Ownership Library, use the following `forc` command:
-
-```bash
-forc add ownership@0.26.0
-```
-
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 ## Importing Sway Libs to Your Project
 
@@ -32,7 +28,7 @@ use ownership::only_owner;
 ```
 
 > **NOTE:**
-> All projects currently use `forc v0.72.0`, `fuels-rs v0.77.0` and `fuel-core v0.48.2`.
+> All projects currently use `forc v0.73.1`, `fuels-rs v0.77.0` and `fuel-core v0.48.2`.
 
 ## Using Sway Libs
 

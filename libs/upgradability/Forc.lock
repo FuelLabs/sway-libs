@@ -1,7 +1,6 @@
 [[package]]
 name = "src14"
-version = "0.8.2"
-source = "registry+src14?0.8.2#QmfU1MiScsFLLMQiPFZNuoijwpvZqQb6rQRHnadT5TGyXE!"
+source = "git+https://github.com/FuelLabs/sway-standards?tag=v0.11.0#997223717337e14bd7fcb5c3d4981a466236b6e3"
 dependencies = [
     "src5",
     "std",
@@ -9,14 +8,12 @@ dependencies = [
 
 [[package]]
 name = "src5"
-version = "0.8.2"
-source = "registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!"
+source = "git+https://github.com/FuelLabs/sway-standards?tag=v0.11.0#997223717337e14bd7fcb5c3d4981a466236b6e3"
 dependencies = ["std"]
 
 [[package]]
 name = "std"
-version = "0.72.0"
-source = "registry+std?0.72.0#QmTnRFTVHzAWatvZXEPVnaiJrs81CZLkYbEovHzPTyNyis!"
+source = "git+https://github.com/fuellabs/sway?tag=v0.73.1#080135433370bb2a8bf40d0ca4f37a49efe2fba0"
 
 [[package]]
 name = "upgradability"

@@ -11,13 +11,14 @@ For implementation details on the Big Integers Library please see the [Sway Libs
 
 In order to use the Big Integers Library, the Big Integers Library must be added to your `Forc.toml` file and then imported into your Sway project.
 
-To add the Big Integers Library as a dependency to your `Forc.toml` file in your project, use the `forc add` command.
+To add the Big Integers Library as a dependency to your `Forc.toml` file in your project, add the following lines to its `[dependencies]` section.
 
-```bash
-forc add big_int@0.26.0
+```toml
+[dependencies]
+big_int = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
 ```
 
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 To import the Big Integers Library to your Sway Smart Contract, add the following to your Sway file:
 

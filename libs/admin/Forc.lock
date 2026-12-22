@@ -9,8 +9,7 @@ dependencies = [
 
 [[package]]
 name = "ownership"
-version = "0.26.0"
-source = "registry+ownership?0.26.0#QmbVoNUrvCTyQTdE8ZP83XxTQQVzhrevfMqk1rAJAkMFVo!"
+source = "path+from-root-D1F7EDD141896EE8"
 dependencies = [
     "src5",
     "std",
@@ -18,11 +17,9 @@ dependencies = [
 
 [[package]]
 name = "src5"
-version = "0.8.0"
-source = "registry+src5?0.8.0#QmNRPZrPHFBiEAyWPU8gesdPsD2zb3cMKwEgxJwV1ZEjyD!"
+source = "git+https://github.com/FuelLabs/sway-standards?tag=v0.11.0#997223717337e14bd7fcb5c3d4981a466236b6e3"
 dependencies = ["std"]
 
 [[package]]
 name = "std"
-version = "0.72.0"
-source = "registry+std?0.72.0#QmTnRFTVHzAWatvZXEPVnaiJrs81CZLkYbEovHzPTyNyis!"
+source = "git+https://github.com/fuellabs/sway?tag=v0.73.1#080135433370bb2a8bf40d0ca4f37a49efe2fba0"

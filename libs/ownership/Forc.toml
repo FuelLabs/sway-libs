@@ -4,6 +4,7 @@ entry = "ownership.sw"
 license = "Apache-2.0"
 name = "ownership"
 version = "0.26.2"
+forc-version = "0.73.1"
 description = "The Ownership Library provides a straightforward way to restrict specific calls in a Sway contract to a single owner. Its design follows the SRC-5 standard from Sway Standards and offers a set of functions to initialize, verify, revoke, and transfer ownership."
 homepage = "https://docs.fuel.network/docs/sway-libs/ownership/"
 repository = "https://github.com/FuelLabs/sway-libs"
@@ -13,4 +14,4 @@ categories = ["Authentication", "Security", "Standards"]
 keywords = ["library"]
 
 [dependencies]
-src5 = "0.8.2"
+src5 = { git = "https://github.com/FuelLabs/sway-standards", tag = "v0.11.0" }
