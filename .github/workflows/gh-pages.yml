@@ -18,6 +18,16 @@ on:
 permissions:
   contents: write
 
+# The runs of this workflow wait for each other. A release is a merge to
+# `master` and, soon after, a tag: without this, the run for the tag could push
+# to `gh-pages` while the run for `master` does, and one of them would fail.
+#
+# GitHub keeps only one run waiting. If a third one starts while one runs and
+# one waits, the waiting one is cancelled, and has to be run again.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
