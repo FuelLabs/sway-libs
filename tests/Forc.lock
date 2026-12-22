@@ -2,8 +2,8 @@
 name = "admin"
 source = "path+from-root-8E8363697A2C7D80"
 dependencies = [
-    "ownership registry+ownership?0.26.0#QmbVoNUrvCTyQTdE8ZP83XxTQQVzhrevfMqk1rAJAkMFVo!",
-    "src5 registry+src5?0.8.0#QmNRPZrPHFBiEAyWPU8gesdPsD2zb3cMKwEgxJwV1ZEjyD!",
+    "ownership",
+    "src5",
     "std",
 ]
 
@@ -12,8 +12,8 @@ name = "admin_test"
 source = "member"
 dependencies = [
     "admin",
-    "ownership path+from-root-8E8363697A2C7D80",
-    "src5 registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!",
+    "ownership",
+    "src5",
     "std",
 ]
 
@@ -133,16 +133,7 @@ dependencies = [
 name = "ownership"
 source = "path+from-root-8E8363697A2C7D80"
 dependencies = [
-    "src5 registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!",
-    "std",
-]
-
-[[package]]
-name = "ownership"
-version = "0.26.0"
-source = "registry+ownership?0.26.0#QmbVoNUrvCTyQTdE8ZP83XxTQQVzhrevfMqk1rAJAkMFVo!"
-dependencies = [
-    "src5 registry+src5?0.8.0#QmNRPZrPHFBiEAyWPU8gesdPsD2zb3cMKwEgxJwV1ZEjyD!",
+    "src5",
     "std",
 ]
 
@@ -150,8 +141,8 @@ dependencies = [
 name = "ownership_test"
 source = "member"
 dependencies = [
-    "ownership path+from-root-8E8363697A2C7D80",
-    "src5 registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!",
+    "ownership",
+    "src5",
     "std",
 ]
 
@@ -211,7 +202,7 @@ dependencies = ["std"]
 name = "reentrancy_proxy_abi"
 source = "member"
 dependencies = [
-    "src5 registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!",
+    "src5",
     "std",
 ]
 
@@ -219,11 +210,11 @@ dependencies = [
 name = "reentrancy_proxy_contract"
 source = "member"
 dependencies = [
-    "ownership path+from-root-8E8363697A2C7D80",
+    "ownership",
     "reentrancy",
     "reentrancy_proxy_abi",
     "src14",
-    "src5 registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!",
+    "src5",
     "std",
     "upgradability",
 ]
@@ -261,54 +252,42 @@ dependencies = ["std"]
 
 [[package]]
 name = "src14"
-version = "0.8.2"
-source = "registry+src14?0.8.2#QmfU1MiScsFLLMQiPFZNuoijwpvZqQb6rQRHnadT5TGyXE!"
+source = "git+https://github.com/FuelLabs/sway-standards?tag=v0.11.0#997223717337e14bd7fcb5c3d4981a466236b6e3"
 dependencies = [
-    "src5 registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!",
+    "src5",
     "std",
 ]
 
 [[package]]
 name = "src20"
-version = "0.8.2"
-source = "registry+src20?0.8.2#QmUiXq3uPWaf6BxLeNdm8sHsjwbwQ5DRvBGLezv2k5EZ26!"
+source = "git+https://github.com/FuelLabs/sway-standards?tag=v0.11.0#997223717337e14bd7fcb5c3d4981a466236b6e3"
 dependencies = ["std"]
 
 [[package]]
 name = "src3"
-version = "0.8.2"
-source = "registry+src3?0.8.2#QmXWMupKHzP5iFf6fVqNBpFdhwLoMY9qzEX5AZfpYUG99T!"
+source = "git+https://github.com/FuelLabs/sway-standards?tag=v0.11.0#997223717337e14bd7fcb5c3d4981a466236b6e3"
 dependencies = ["std"]
 
 [[package]]
 name = "src5"
-version = "0.8.0"
-source = "registry+src5?0.8.0#QmNRPZrPHFBiEAyWPU8gesdPsD2zb3cMKwEgxJwV1ZEjyD!"
-dependencies = ["std"]
-
-[[package]]
-name = "src5"
-version = "0.8.2"
-source = "registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!"
+source = "git+https://github.com/FuelLabs/sway-standards?tag=v0.11.0#997223717337e14bd7fcb5c3d4981a466236b6e3"
 dependencies = ["std"]
 
 [[package]]
 name = "src7"
-version = "0.8.3"
-source = "registry+src7?0.8.3#QmWv6hJb4CDkw7reaFrp59hkGBM48YiEjDYsNDYmBWJ7NC!"
+source = "git+https://github.com/FuelLabs/sway-standards?tag=v0.11.0#997223717337e14bd7fcb5c3d4981a466236b6e3"
 dependencies = ["std"]
 
 [[package]]
 name = "std"
-version = "0.72.0"
-source = "registry+std?0.72.0#QmTnRFTVHzAWatvZXEPVnaiJrs81CZLkYbEovHzPTyNyis!"
+source = "git+https://github.com/fuellabs/sway?tag=v0.73.1#080135433370bb2a8bf40d0ca4f37a49efe2fba0"
 
 [[package]]
 name = "upgradability"
 source = "path+from-root-8A067F669BC61EA7"
 dependencies = [
     "src14",
-    "src5 registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!",
+    "src5",
     "std",
 ]
 
@@ -317,7 +296,7 @@ name = "upgradability_test"
 source = "member"
 dependencies = [
     "src14",
-    "src5 registry+src5?0.8.2#QmVxJGt3C8saPmAe14FtecN2bXcZfVfDwsebsgPZumUXs4!",
+    "src5",
     "std",
     "upgradability",
 ]

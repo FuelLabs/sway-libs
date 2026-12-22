@@ -39,7 +39,7 @@ fi
 
 # The expected `forc` version. If the installed `forc` differs, a warning is
 # printed before and after building all the projects.
-FORC_VERSION="0.72.0"
+FORC_VERSION="0.73.1"
 
 SUBDIR="$1"
 LABEL="$2"

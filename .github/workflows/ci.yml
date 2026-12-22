@@ -1,5 +1,14 @@
 name: CI
 
+# Two `forc` versions matter in this repository, and both are checked here:
+#
+# - The newest one, which the repository is built and tested with. It is named
+#   in `fuel-toolchain.toml`, with the `fuel-core` of the Rust SDK tests, and
+#   the `install-forc` and `install-fuel-core` actions install them.
+# - The oldest one that a library can be built with. It is the `forc-version`
+#   in the `Forc.toml` of the library, and the `minimum-forc` job builds and
+#   tests each library with exactly that version.
+
 on:
   push:
     branches:
@@ -12,17 +21,20 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# The jobs only read the repository.
+permissions:
+  contents: read
+
 env:
   CARGO_TERM_COLOR: always
   REGISTRY: ghcr.io
   RUST_VERSION: 1.98.0
-  FORC_VERSION: 0.72.0
-  CORE_VERSION: 0.48.2
 
 jobs:
   build-sway-lib:
       runs-on: ubuntu-latest
       strategy:
+        fail-fast: false
         matrix:
           project:
             [
@@ -42,11 +54,8 @@ jobs:
         - name: Checkout repository
           uses: actions/checkout@v3
 
-        - name: Install Fuel toolchain
-          uses: FuelLabs/action-fuel-toolchain@v0.6.0
-          with:
-            name: my-toolchain
-            components: forc@${{ env.FORC_VERSION }}, fuel-core@${{ env.CORE_VERSION }}
+        - name: Install forc
+          uses: ./.github/actions/install-forc
 
         - name: Check Sway formatting
           run: forc fmt --path libs/${{ matrix.project }} --check
@@ -69,11 +78,11 @@ jobs:
         - name: Init cache
           uses: Swatinem/rust-cache@v2
 
-        - name: Install Fuel toolchain
-          uses: FuelLabs/action-fuel-toolchain@v0.6.0
-          with:
-            name: my-toolchain
-            components: forc@${{ env.FORC_VERSION }}, fuel-core@${{ env.CORE_VERSION }}
+        - name: Install forc
+          uses: ./.github/actions/install-forc
+
+        - name: Install fuel-core
+          uses: ./.github/actions/install-fuel-core
 
         - name: Check Sway formatting
           run: forc fmt --path tests/ --check
@@ -90,6 +99,7 @@ jobs:
   forc-inline-tests:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         project:
           [
@@ -109,11 +119,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Install Fuel toolchain
-        uses: FuelLabs/action-fuel-toolchain@v0.6.0
-        with:
-          name: my-toolchain
-          components: forc@${{ env.FORC_VERSION }}, fuel-core@${{ env.CORE_VERSION }}
+      - name: Install forc
+        uses: ./.github/actions/install-forc
 
       - name: Run Libs Tests
         run: forc build --path libs/${{ matrix.project }} --release --locked && forc test --path libs/${{ matrix.project }} --locked
@@ -124,17 +131,15 @@ jobs:
   contributing-book:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         project: ["docs/contributing-book/src/code"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Install Fuel toolchain
-        uses: FuelLabs/action-fuel-toolchain@v0.6.0
-        with:
-          name: my-toolchain
-          components: forc@${{ env.FORC_VERSION }}, fuel-core@${{ env.CORE_VERSION }}
+      - name: Install forc
+        uses: ./.github/actions/install-forc
 
       - name: Check Sway formatting
         run: forc fmt --path ${{ matrix.project }} --check
@@ -145,6 +150,7 @@ jobs:
   build-forc-doc-sway-libs:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         project:
           [
@@ -164,11 +170,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Install Fuel toolchain
-        uses: FuelLabs/action-fuel-toolchain@v0.6.0
-        with:
-          name: my-toolchain
-          components: forc@${{ env.FORC_VERSION }}, fuel-core@${{ env.CORE_VERSION }}
+      - name: Install forc
+        uses: ./.github/actions/install-forc
 
       - name: Build sway-libs docs
         run: |
@@ -189,11 +192,11 @@ jobs:
         - name: Init cache
           uses: Swatinem/rust-cache@v2
 
-        - name: Install Fuel toolchain
-          uses: FuelLabs/action-fuel-toolchain@v0.6.0
-          with:
-            name: my-toolchain
-            components: forc@${{ env.FORC_VERSION }}, fuel-core@${{ env.CORE_VERSION }}
+        - name: Install forc
+          uses: ./.github/actions/install-forc
+
+        - name: Install fuel-core
+          uses: ./.github/actions/install-fuel-core
 
         - name: Check Sway formatting
           run: forc fmt --path examples --check
@@ -207,3 +210,57 @@ jobs:
         - name: Cargo Test Examples
           run: |
             cargo test --manifest-path examples/Cargo.toml
+
+  # Builds and tests each library with the `forc` version of its
+  # `forc-version`, which is the oldest version that it claims to work with.
+  #
+  # The build is not `--locked`: a `Forc.lock` holds the `std` of the `forc`
+  # that wrote it, which is the newest one.
+  minimum-forc:
+    name: Build libs with their minimum forc
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          [
+            "admin",
+            "asset",
+            "big_int",
+            "bytecode",
+            "merkle",
+            "ownership",
+            "pausable",
+            "queue",
+            "reentrancy",
+            "signed_int",
+            "upgradability",
+          ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Read the minimum forc version
+        id: minimum
+        run: ./.github/workflows/scripts/minimum-forc-version.sh libs/${{ matrix.project }} >> "$GITHUB_OUTPUT"
+
+      - name: Install forc
+        uses: ./.github/actions/install-forc
+        with:
+          version: ${{ steps.minimum.outputs.version }}
+
+      - name: Build
+        run: forc build --path libs/${{ matrix.project }} --release
+
+      - name: Test
+        run: forc test --path libs/${{ matrix.project }}
+
+  check-forc-versions:
+    name: Check the forc versions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Check the forc versions of the repository
+        run: ./.github/workflows/scripts/check-forc-versions.sh

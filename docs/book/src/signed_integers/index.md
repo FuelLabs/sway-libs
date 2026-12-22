@@ -10,13 +10,14 @@ For implementation details on the Signed Integers Library please see the [Sway L
 
 In order to use the Signed Integers Library, the Signed Integers Library must be added to your `Forc.toml` file and then imported into your Sway project.
 
-To add the Signed Integers Library as a dependency to your `Forc.toml` file in your project, use the `forc add` command.
+To add the Signed Integers Library as a dependency to your `Forc.toml` file in your project, add the following lines to its `[dependencies]` section.
 
-```bash
-forc add signed_int@0.26.0
+```toml
+[dependencies]
+signed_int = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
 ```
 
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 To import the Signed Integers Library to your Sway Smart Contract, add the following to your Sway file:
 

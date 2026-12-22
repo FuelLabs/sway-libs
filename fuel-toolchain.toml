@@ -1,0 +1,12 @@
+# The toolchain that this repository is built and tested with.
+#
+# `fuelup` uses it for every `forc` and `fuel-core` command run in the
+# repository, and CI installs the versions that are named here. The oldest
+# `forc` that a library can be built with is the `forc-version` in its
+# `Forc.toml`.
+[toolchain]
+channel = "testnet"
+
+[components]
+forc = "0.73.1"
+fuel-core = "0.48.2"

@@ -1,5 +1,12 @@
 name: github pages
 
+# Deploys the docs to the `gh-pages` branch: the contributing book and the
+# `forc doc` of every library, for `master` and for each release tag.
+#
+# It is one job, and it deploys one after the other. Every deployment pushes
+# to `gh-pages`, and two that push at the same time fail. A job for each
+# library, as it was before, made them push at the same time: one of them was
+# rejected, and the others were cancelled.
 on:
   push:
     branches:
@@ -7,24 +14,39 @@ on:
     tags:
       - v*
 
-env:
-  FORC_VERSION: 0.72.0
-  CORE_VERSION: 0.48.2
+# The job pushes to the `gh-pages` branch.
+permissions:
+  contents: write
 
 jobs:
-  deploy-contributing:
+  deploy:
     runs-on: ubuntu-latest
+    env:
+      LIBS: admin asset big_int bytecode merkle ownership pausable queue reentrancy signed_int upgradability
     steps:
-      - uses: actions/checkout@v2
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
       - name: Setup mdBook
         uses: peaceiris/actions-mdbook@v1
         with:
           mdbook-version: "0.4.15"
 
-      - run: mdbook build ./docs/contributing-book
+      - name: Build the contributing book
+        run: mdbook build ./docs/contributing-book
 
-      - name: Deploy master
+      - name: Install forc
+        uses: ./.github/actions/install-forc
+
+      - name: Build the docs of the libraries
+        run: |
+          mkdir -p ./site/sway_libs
+          for lib in $LIBS; do
+            forc doc --manifest-path "libs/$lib"
+            cp -r "libs/$lib/out/doc" "./site/sway_libs/$lib"
+          done
+
+      - name: Deploy the contributing book
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -32,56 +54,18 @@ jobs:
           destination_dir: contributing-book
         if: github.ref == 'refs/heads/master'
 
-  deploy-forc-doc-sway-libs:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        project:
-          [
-            "admin",
-            "asset",
-            "big_int",
-            "bytecode",
-            "merkle",
-            "ownership",
-            "pausable",
-            "queue",
-            "reentrancy",
-            "signed_int",
-            "upgradability",
-          ]
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Install Fuel toolchain
-        uses: FuelLabs/action-fuel-toolchain@v0.6.0
-        with:
-          name: my-toolchain
-          components: forc@${{ env.FORC_VERSION }}, fuel-core@${{ env.CORE_VERSION }}
-
-      - name: Build sway-libs docs
-        run: |
-          forc doc --manifest-path libs/${{ matrix.project }}
-
-      - name: Deploy master std
+      - name: Deploy the docs of the libraries for master
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./libs/${{ matrix.project }}/out/doc
-          destination_dir: master/sway_libs/${{ matrix.project }}
+          publish_dir: ./site/sway_libs
+          destination_dir: master/sway_libs
         if: github.ref == 'refs/heads/master'
 
-      - name: Get tag
-        id: branch_name
-        run: |
-          echo ::set-output name=BRANCH_NAME::${GITHUB_REF#refs/tags/}
-        if: startsWith(github.ref, 'refs/tags')
-
-      - name: Deploy std tag
+      - name: Deploy the docs of the libraries for the tag
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./libs/${{ matrix.project }}/out/doc
-          destination_dir: ${{ steps.branch_name.outputs.BRANCH_NAME }}/sway_libs/${{ matrix.project }}
+          publish_dir: ./site/sway_libs
+          destination_dir: ${{ github.ref_name }}/sway_libs
         if: startsWith(github.ref, 'refs/tags')

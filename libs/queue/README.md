@@ -8,13 +8,14 @@ For implementation details on the Queue Library please see the [Sway Libs Docs](
 
 In order to use the Queue Library, the Queue Library must be added to your `Forc.toml` file and then imported into your Sway project.
 
-To add the Queue Library as a dependency to your `Forc.toml` file in your project, use the `forc add` command.
+To add the Queue Library as a dependency to your `Forc.toml` file in your project, add the following lines to its `[dependencies]` section.
 
-```bash
-forc add queue@0.26.0
+```toml
+[dependencies]
+queue = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
 ```
 
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 To import the Queue Library to your Sway Smart Contract, add the following to your Sway file:
 

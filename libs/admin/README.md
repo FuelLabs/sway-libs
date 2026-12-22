@@ -10,14 +10,15 @@ For implementation details on the Admin Library please see the [Sway Libs Docs](
 
 In order to use the Admin Library, the Admin and the Ownership Libraries must be added to your `Forc.toml` file and then imported into your Sway project.
 
-To add the Admin and the Ownership Libraries as dependencies to your `Forc.toml` file in your project, use the `forc add` command.
+To add the Admin and the Ownership Libraries as dependencies to your `Forc.toml` file in your project, add the following lines to its `[dependencies]` section.
 
-```bash
-forc add admin@0.26.0
-forc add ownership@0.26.0
+```toml
+[dependencies]
+admin = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
+ownership = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
 ```
 
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 To import the Admin Library, be sure to include both the Admin and Ownership Libraries in your import statements.
 

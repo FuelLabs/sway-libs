@@ -10,13 +10,14 @@ For implementation details on the Pausable Library please see the [Sway Libs Doc
 
 In order to use the Pausable library, the Pausable Library must be added to your `Forc.toml` file and then imported into your Sway project.
 
-To add the Pausable Library as a dependency to your `Forc.toml` file in your project, use the `forc add` command.
+To add the Pausable Library as a dependency to your `Forc.toml` file in your project, add the following lines to its `[dependencies]` section.
 
-```bash
-forc add pausable@0.26.2
+```toml
+[dependencies]
+pausable = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
 ```
 
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 To import the Pausable Library to your Sway Smart Contract, add the following to your Sway file:
 

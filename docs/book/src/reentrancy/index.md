@@ -12,13 +12,14 @@ For implementation details on the Reentrancy Guard Library please see the [Sway 
 
 In order to use the Reentrancy Guard library, the Reentrancy Guard Library must be added to your `Forc.toml` file and then imported into your Sway project.
 
-To add the Reentrancy Guard Library as a dependency to your `Forc.toml` file in your project, use the `forc add` command.
+To add the Reentrancy Guard Library as a dependency to your `Forc.toml` file in your project, add the following lines to its `[dependencies]` section.
 
-```bash
-forc add reentrancy@0.26.0
+```toml
+[dependencies]
+reentrancy = { git = "https://github.com/FuelLabs/sway-libs", tag = "v0.28.0" }
 ```
 
-> **NOTE:** Be sure to set the version to the latest release.
+> **NOTE:** Be sure to set the tag to the latest release.
 
 To import the Reentrancy Guard Library to your Sway Smart Contract, add the following to your Sway file:
 
