@@ -213,7 +213,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - [#376](https://github.com/FuelLabs/sway-libs/pull/376) `admin` depends on `ownership` by path, and so on the current Ownership Library and SRC-5 standard. It was on `ownership` `0.26.0` and `src5` `0.8.0`.
 - [#376](https://github.com/FuelLabs/sway-libs/pull/376) All libraries require forc `v0.73.1` or newer, and say so in their `forc-version`. An older forc fails with a clear error.
 
-3. The dependencies in your `Forc.toml` file must be updated once more, from the registry versions to the tags. Take every library from the same tag, and the standards from the `v0.11.0` release of sway-standards. That release and this one name each other, so a project gets one copy of each library and of each standard.
+1. The dependencies in your `Forc.toml` file must be updated from the registry versions to the tags. Take every library from the same tag, and the standards from the `v0.11.0` release of sway-standards. That release and this one name each other, so a project gets one copy of each library and of each standard.
 
     Before:
 
